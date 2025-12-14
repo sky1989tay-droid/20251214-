@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="watermark-badge">Vic制作专属</div>
+        <h1>图片字幕生成器</h1>
+        
+        <div class="controls">
+            <div class="control-group file-group">
+                <label for="imageUpload" class="file-upload-btn">选择文件</label>
+                <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/webp">
+                <span id="fileName">未选择文件</span>
+            </div>
+
+            <div class="control-row">
+                <div class="input-group">
+                    <label for="captionHeight">字幕高度(px):</label>
+                    <input type="number" id="captionHeight" value="120" min="20">
+                </div>
+                <div class="input-group">
+                    <label for="fontSize">字体大小(px):</label>
+                    <input type="number" id="fontSize" value="32" min="10">
+                </div>
+                <div class="input-group">
+                    <label for="fontFamily">字体样式:</label>
+                    <select id="fontFamily">
+                        <option value='"Microsoft YaHei", "PingFang SC", sans-serif'>现代黑体</option>
+                        <option value='"SimSun", "Songti SC", serif'>经典宋体</option>
+                        <option value='"KaiTi", "STKaiti", cursive'>文艺楷体</option>
+                    </select>
+                </div>
+                <div class="input-group color-group">
+                    <label for="fontColor">字体颜色:</label>
+                    <div class="color-wrapper">
+                        <input type="color" id="fontColor" value="#ffffff">
+                    </div>
+                </div>
+                <div class="input-group color-group">
+                    <label for="outlineColor">轮廓颜色:</label>
+                    <div class="color-wrapper">
+                        <input type="color" id="outlineColor" value="#000000">
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group full-width">
+                <textarea id="captionText" placeholder="输入想要图片下方出现的字幕"></textarea>
+            </div>
+
+            <div class="button-group">
+                <button id="generateBtn" class="primary-btn">生成字幕图片</button>
+                <button id="saveBtn" class="success-btn">保存图片</button>
+            </div>
+        </div>
+
+        <div class="preview-area">
+            <canvas id="canvas"></canvas>
+            <div id="placeholderText">请选择文件上传以预览</div>
+            <div id="loadingMessage" style="display: none;">处理中...</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
